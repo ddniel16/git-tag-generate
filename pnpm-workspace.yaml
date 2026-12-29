@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
   - pnpm
+trustPolicyExclude:
+  - undici-types@6.21.0

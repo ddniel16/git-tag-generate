@@ -14,7 +14,7 @@ Herramienta CLI moderna para generar tags Git siguiendo Semantic Versioning (Sem
 
 ## Requisitos
 
-- **Node.js** ≥ 22.13.0
+- **Node.js** `^22.22.2 || ^24.15.0 || >=26.0.0`
 
 ## Instalación
 
