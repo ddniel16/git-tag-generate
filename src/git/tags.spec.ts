@@ -23,9 +23,29 @@ vi.mock('../i18n/config.js', () => ({
   },
 }));
 
-const { createTag } = await import('./tags.js');
+const { createTag, listCommitsSinceTag } = await import('./tags.js');
 
 describe('git/tags', () => {
+  describe('listCommitsSinceTag', () => {
+    it('muestra solo la primera línea de cada commit desde el tag seleccionado', async () => {
+      const raw = vi
+        .fn()
+        .mockResolvedValue('abc1234\0ana\0Cambio\nDetalle\n\0def5678\0leo\0Otro\n\0');
+      gitInstance = { raw };
+
+      expect(await listCommitsSinceTag('app-1.0.0')).toEqual([
+        { hash: 'abc1234', subject: 'Cambio', author: 'ana' },
+        { hash: 'def5678', subject: 'Otro', author: 'leo' },
+      ]);
+      expect(raw).toHaveBeenCalledWith(expect.arrayContaining(['refs/tags/app-1.0.0..HEAD']));
+    });
+
+    it('devuelve una lista vacía cuando HEAD ya está etiquetado', async () => {
+      gitInstance = { raw: vi.fn().mockResolvedValue('') };
+      expect(await listCommitsSinceTag('1.0.0')).toEqual([]);
+    });
+  });
+
   describe('createTag - construcción de argumentos para firma', () => {
     beforeEach(() => {
       vi.clearAllMocks();

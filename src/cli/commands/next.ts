@@ -2,7 +2,7 @@ import { select, confirm, input } from '@inquirer/prompts';
 import { styleText } from 'node:util';
 import * as tagService from '../../services/tagService.js';
 import { extractPrefixes } from '../../domain/tag.js';
-import { listTags } from '../../git/tags.js';
+import { listCommitsSinceTag, listTags } from '../../git/tags.js';
 import { normalizePrefix, isValidPrefix } from '../../utils/slug.js';
 import { showSuccess, showWarning, showInfo, exitWithError } from '../../utils/validators.js';
 import { getTranslation } from '../../i18n/config.js';
@@ -80,6 +80,18 @@ export async function nextCommand(args: CliArgs): Promise<void> {
         version: lastTag.version,
       })
     );
+    const commits = await listCommitsSinceTag(lastTag.fullName);
+    if (commits.length) {
+      console.log(styleText('bold', `\n${t('commands.next.recentCommits')}`));
+      for (const { hash, subject, author } of commits) {
+        const shortHash = styleText('yellow', hash);
+        const authorLabel = styleText('gray', `(${author})`);
+        console.log(`  ${shortHash}  ${subject} ${authorLabel}`);
+      }
+      console.log('');
+    } else {
+      showInfo(t('commands.next.noNewCommits'));
+    }
   } else {
     showInfo(t('commands.next.noPreviousTags'));
   }

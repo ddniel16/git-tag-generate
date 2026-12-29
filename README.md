@@ -184,6 +184,15 @@ gtg new
 
 ### Incrementar versiones
 
+Después de «Último tag», `gtg next` y sus atajos muestran los commits del rango
+`<último-tag>..HEAD` para el prefijo seleccionado. Cada línea incluye el SHA corto,
+la primera línea del mensaje y el usuario del correo del autor (antes de `@`):
+
+```text
+Últimos commits:
+  a1b2c3d  Corrige la validación de versiones (ana)
+```
+
 ```bash
 # Incremento básico con atajos
 gtg patch    # 0.0.1 → 0.0.2

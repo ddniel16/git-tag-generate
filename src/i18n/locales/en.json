@@ -72,6 +72,8 @@
       "enterNewPrefix": "Enter the new prefix:",
       "noPreviousTags": "No previous tags with this prefix. Initial version will be used.",
       "lastTag": "Last tag: {{tag}} ({{version}})",
+      "recentCommits": "Recent commits:",
+      "noNewCommits": "No new commits since the last tag.",
       "selectIncrement": "Select the increment level:",
       "incrementMajor": "MAJOR - Breaking API changes ({{version}})",
       "incrementMinor": "MINOR - New backward-compatible functionality ({{version}})",

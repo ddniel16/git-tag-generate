@@ -1,4 +1,5 @@
 import { getGit } from './repo.js';
+import { stripVTControlCharacters } from 'node:util';
 import { parseTag } from '../domain/tag.js';
 import { getTranslation } from '../i18n/config.js';
 import type {
@@ -8,6 +9,33 @@ import type {
   ListTagsOptions,
   GitOperationResult,
 } from '../types/index.js';
+
+interface CommitSummary {
+  hash: string;
+  subject: string;
+  author: string;
+}
+
+export async function listCommitsSinceTag(tag: string): Promise<CommitSummary[]> {
+  const log = await getGit().raw([
+    'log',
+    '-z',
+    '--format=%h%x00%al%x00%B',
+    `refs/tags/${tag}..HEAD`,
+    '--',
+  ]);
+  const fields = log.split('\0');
+  const commits: CommitSummary[] = [];
+  for (let i = 0; i + 2 < fields.length; i += 3) {
+    const subject = fields[i + 2].split(/\r?\n/, 1)[0];
+    commits.push({
+      hash: fields[i],
+      subject: stripVTControlCharacters(subject),
+      author: stripVTControlCharacters(fields[i + 1]),
+    });
+  }
+  return commits;
+}
 
 /**
  * Lista todos los tags del repositorio

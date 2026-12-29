@@ -72,6 +72,8 @@
       "enterNewPrefix": "Ingresa el nuevo prefijo:",
       "noPreviousTags": "No hay tags previos con este prefijo. Se usará versión inicial.",
       "lastTag": "Último tag: {{tag}} ({{version}})",
+      "recentCommits": "Últimos commits:",
+      "noNewCommits": "No hay commits nuevos desde el último tag.",
       "selectIncrement": "Selecciona el nivel de incremento:",
       "incrementMajor": "MAJOR - Cambios incompatibles en la API ({{version}})",
       "incrementMinor": "MINOR - Nueva funcionalidad compatible ({{version}})",
